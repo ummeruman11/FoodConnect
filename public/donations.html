@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Donations - FoodConnect</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <nav>
+        <h2>FoodConnect</h2>
+
+        <div>
+            <a href="index.html">Home</a>
+            <a href="donations.html">Donations</a>
+            <a href="login.html">Login</a>
+            <a href="register.html">Register</a>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <h1>Available Food Donations</h1>
+
+        <div id="donation-list" class="donation-container">
+            <p>Loading donations...</p>
+        </div>
+
+    </div>
+
+    <script>
+
+        async function requestFood(donationId) {
+
+            try {
+
+                const response = await fetch(`/api/donations/${donationId}/request`, {
+                    method: "POST"
+                });
+
+                const result = await response.json();
+
+                alert(result.message);
+
+                if (response.ok) {
+                    loadDonations();
+                }
+
+            } catch (error) {
+
+                console.log(error);
+                alert("Failed to request food");
+
+            }
+        }
+
+
+        async function loadDonations() {
+
+            try {
+
+                const response = await fetch("/api/donations");
+
+                const donations = await response.json();
+
+                const donationList = document.getElementById("donation-list");
+
+                donationList.innerHTML = "";
+
+
+                if (donations.length === 0) {
+
+                    donationList.innerHTML =
+                        "<p>No donations available.</p>";
+
+                    return;
+                }
+
+
+                donations.forEach(donation => {
+
+                    const card = document.createElement("div");
+
+                    card.className = "donation-card";
+
+
+                    let buttonHTML = "";
+
+
+                    if (donation.status === "Available") {
+
+                        buttonHTML = `
+                            <button onclick="requestFood('${donation._id}')">
+                                Request Food
+                            </button>
+                        `;
+
+                    } else {
+
+                        buttonHTML = `
+                            <button disabled>
+                                Food Requested
+                            </button>
+                        `;
+                    }
+
+
+                    card.innerHTML = `
+
+                        <h2>${donation.foodName}</h2>
+
+                        <p>
+                            <strong>Quantity:</strong>
+                            ${donation.quantity}
+                        </p>
+
+                        <p>
+                            <strong>Location:</strong>
+                            ${donation.location}
+                        </p>
+
+                        <p>
+                            <strong>Available Until:</strong>
+                            ${donation.availableUntil}
+                        </p>
+
+                        <p>
+                            <strong>Description:</strong>
+                            ${donation.description}
+                        </p>
+
+                        <p>
+                            <strong>Status:</strong>
+                            ${donation.status}
+                        </p>
+
+                        ${buttonHTML}
+
+                    `;
+
+
+                    donationList.appendChild(card);
+
+                });
+
+
+            } catch (error) {
+
+                console.log(error);
+
+                document.getElementById("donation-list").innerHTML =
+                    "<p>Unable to load donations.</p>";
+
+            }
+        }
+
+
+        loadDonations();
+
+    </script>
+
+</body>
+
+</html>

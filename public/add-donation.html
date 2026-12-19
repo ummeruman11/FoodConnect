@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add Donation - FoodConnect</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <nav>
+        <h2>FoodConnect</h2>
+
+        <div>
+            <a href="index.html">Home</a>
+            <a href="donations.html">Donations</a>
+            <a href="login.html">Login</a>
+            <a href="register.html">Register</a>
+        </div>
+    </nav>
+
+    <div class="form-container">
+
+        <h1>Post Food Donation</h1>
+
+        <form action="/donations" method="POST">
+
+            <label>Food Name</label>
+            <input
+                type="text"
+                name="foodName"
+                placeholder="Example: Rice and Curry"
+                required
+            >
+
+            <label>Quantity</label>
+            <input
+                type="text"
+                name="quantity"
+                placeholder="Example: 10 meals"
+                required
+            >
+
+            <label>Location</label>
+            <input
+                type="text"
+                name="location"
+                placeholder="Example: Krishnagiri"
+                required
+            >
+
+            <label>Available Until</label>
+            <input
+                type="text"
+                name="availableUntil"
+                placeholder="Example: Today 8 PM"
+                required
+            >
+
+            <label>Food Description</label>
+            <textarea
+                name="description"
+                placeholder="Enter details about the food"
+                required
+            ></textarea>
+
+            <button type="submit">Post Donation</button>
+
+        </form>
+
+    </div>
+
+</body>
+
+</html>

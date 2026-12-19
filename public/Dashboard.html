@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard - FoodConnect</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <nav>
+        <h2>FoodConnect</h2>
+
+        <div>
+            <a href="index.html">Home</a>
+            <a href="donations.html">Donations</a>
+            <a href="add-donation.html">Donate Food</a>
+            <a href="dashboard.html">Dashboard</a>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <h1>FoodConnect Dashboard</h1>
+
+        <div id="dashboard-list">
+            <p>Loading...</p>
+        </div>
+
+    </div>
+
+    <script>
+
+        async function loadDashboard() {
+
+            try {
+
+                const response = await fetch("/api/donations");
+                const donations = await response.json();
+
+                const dashboardList =
+                    document.getElementById("dashboard-list");
+
+                dashboardList.innerHTML = "";
+
+                if (donations.length === 0) {
+
+                    dashboardList.innerHTML =
+                        "<p>No donations found.</p>";
+
+                    return;
+                }
+
+                donations.forEach(donation => {
+
+                    const card = document.createElement("div");
+
+                    card.className = "donation-card";
+
+                    card.innerHTML = `
+                        <h2>${donation.foodName}</h2>
+
+                        <p>
+                            <strong>Quantity:</strong>
+                            ${donation.quantity}
+                        </p>
+
+                        <p>
+                            <strong>Location:</strong>
+                            ${donation.location}
+                        </p>
+
+                        <p>
+                            <strong>Available Until:</strong>
+                            ${donation.availableUntil}
+                        </p>
+
+                        <p>
+                            <strong>Description:</strong>
+                            ${donation.description}
+                        </p>
+
+                        <p>
+                            <strong>Status:</strong>
+                            ${donation.status}
+                        </p>
+                    `;
+
+                    dashboardList.appendChild(card);
+
+                });
+
+            } catch (error) {
+
+                console.log(error);
+
+                document.getElementById("dashboard-list").innerHTML =
+                    "<p>Unable to load dashboard.</p>";
+            }
+        }
+
+        loadDashboard();
+
+    </script>
+
+</body>
+
+</html>
